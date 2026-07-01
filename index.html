@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My weight is... oh boy.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- My weight is... oh boy./목표 탭, 목록, 통계를 보여주는 메인 화면 -->
+  <div class="container">
+    <h1>My weight is... oh boy.</h1>
+
+    <datalist id="exercise-list"></datalist>
+
+    <nav class="tabs">
+      <button type="button" class="tab-btn main-tab is-active" data-tab="log">기록</button>
+      <button type="button" class="tab-btn main-tab" data-tab="goals">목표</button>
+    </nav>
+
+    <section id="tab-log" class="tab-panel">
+      <form id="log-form" class="log-form">
+        <input list="exercise-list" id="exercise-name" placeholder="운동 이름 (예: Bench Press)" autocomplete="off" required>
+
+        <input type="number" id="weight" placeholder="무게(kg)" step="0.5" min="0" required>
+        <input type="number" id="reps" placeholder="횟수" min="1" required>
+        <input type="number" id="sets" placeholder="세트" min="1" required>
+        <button type="submit">기록 저장</button>
+      </form>
+      <p id="form-message"></p>
+
+      <h2>칼로리 소모량</h2>
+      <nav class="tabs calorie-tabs">
+        <button type="button" class="tab-btn period-tab is-active" data-period="week">주</button>
+        <button type="button" class="tab-btn period-tab" data-period="month">월</button>
+        <button type="button" class="tab-btn period-tab" data-period="day">달</button>
+      </nav>
+      <table id="calorie-table">
+        <thead><tr><th>기간</th><th>칼로리(kcal)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <h2>기록 목록</h2>
+      <table id="log-table">
+        <thead><tr><th>날짜</th><th>운동</th><th>무게</th><th>횟수</th><th>세트</th><th>PR</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="tab-goals" class="tab-panel" hidden>
+      <h2>새 목표 묶음</h2>
+      <form id="goal-group-form" class="log-form">
+        <input id="goal-group-title" placeholder="묶음 제목 (예: 상체)" autocomplete="off" required>
+        <button type="submit">새 묶음 만들기</button>
+      </form>
+
+      <h2>오늘의 목표</h2>
+      <div id="goal-groups" class="goal-groups"></div>
+    </section>
+  </div>
+
+  <!-- 오운완 완료 시 뜨는 축하 오버레이 -->
+  <div id="celebrate-overlay" class="celebrate-overlay" hidden>
+    <div class="celebrate-card">
+      <p id="celebrate-quote"></p>
+      <button type="button" id="celebrate-close">닫기</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

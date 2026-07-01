@@ -1,0 +1,363 @@
+/* 운동 기록 화면 스타일 (Ferrari 디자인 시스템 토큰 적용) */
+
+:root {
+  --color-primary: #da291c;
+  --color-primary-active: #b01e0a;
+  --color-ink: #ffffff;
+  --color-body: #969696;
+  --color-body-strong: #ffffff;
+  --color-muted: #666666;
+  --color-muted-soft: #8f8f8f;
+  --color-hairline: #303030;
+  --color-hairline-soft: rgba(255, 255, 255, 0.08);
+  --color-canvas: #181818;
+  --color-canvas-elevated: #303030;
+  --color-on-primary: #ffffff;
+  --color-accent-yellow: #f6e500;
+
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-full: 9999px;
+
+  --space-xxxs: 4px;
+  --space-xxs: 8px;
+  --space-xs: 16px;
+  --space-sm: 24px;
+  --space-md: 32px;
+  --space-lg: 48px;
+  --space-xl: 64px;
+  --space-xxl: 96px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, system-ui, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-body);
+  margin: 0;
+  padding: var(--space-xl) var(--space-xs);
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.36px;
+  color: var(--color-ink);
+  margin: 0 0 var(--space-md);
+}
+
+h2 {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--color-muted-soft);
+  margin: var(--space-xl) 0 var(--space-xs);
+}
+
+.log-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xxs);
+  background: var(--color-canvas-elevated);
+  padding: var(--space-sm);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-none);
+}
+
+.log-form input {
+  flex: 1 1 120px;
+  height: 48px;
+  padding: 14px 16px;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.log-form input::placeholder {
+  color: var(--color-muted-soft);
+}
+
+.log-form input:focus-visible {
+  outline: 2px solid var(--color-accent-yellow);
+  outline-offset: 2px;
+}
+
+.log-form button {
+  flex: 1 1 100%;
+  height: 48px;
+  padding: 14px 32px;
+  border: none;
+  border-radius: var(--radius-none);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.log-form button:active {
+  background: var(--color-primary-active);
+}
+
+.log-form button:focus-visible {
+  outline: 2px solid var(--color-accent-yellow);
+  outline-offset: 2px;
+}
+
+#form-message {
+  min-height: 20px;
+  margin-top: var(--space-xxs);
+  font-size: 13px;
+  color: var(--color-muted-soft);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-canvas-elevated);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-none);
+  overflow: hidden;
+}
+
+th, td {
+  padding: var(--space-xxs) var(--space-xs);
+  text-align: left;
+  font-size: 13px;
+  color: var(--color-body-strong);
+  border-bottom: 1px solid var(--color-hairline-soft);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+th {
+  background: transparent;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--color-muted-soft);
+}
+
+.figure {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.badge-pr {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+/* 탭 (폴더 모양: 기록/목표 상단 탭, 칼로리 주/월/달 탭 공용) */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--color-hairline);
+  margin-bottom: var(--space-md);
+}
+
+.tab-btn {
+  background: var(--color-canvas-elevated);
+  border: 1px solid var(--color-hairline);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  padding: 10px 20px;
+  color: var(--color-muted-soft);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.65px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.tab-btn.is-active {
+  color: var(--color-ink);
+  box-shadow: inset 0 3px 0 var(--color-primary);
+}
+
+.calorie-tabs {
+  margin-bottom: var(--space-xs);
+}
+
+.calorie-tabs .tab-btn {
+  padding: 8px 16px;
+}
+
+/* 오늘의 목표 묶음 (제목 + 운동 여러 개 + 묶음 단위 오운완) */
+.goal-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.goal-group-card {
+  background: var(--color-canvas-elevated);
+  border: 1px solid var(--color-hairline);
+  padding: var(--space-sm);
+}
+
+.goal-group-card.is-done {
+  opacity: 0.6;
+}
+
+.goal-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-xxs);
+}
+
+.goal-group-title {
+  color: var(--color-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.goal-group-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xxxs);
+}
+
+.goal-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-sm);
+  color: var(--color-body-strong);
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.goal-empty-inline {
+  font-size: 13px;
+  color: var(--color-muted-soft);
+}
+
+.goal-empty {
+  padding: var(--space-xs);
+  color: var(--color-muted-soft);
+  font-size: 13px;
+}
+
+.goal-group-card .goal-item-inline-form {
+  margin-top: var(--space-xs);
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.goal-done-btn {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border: none;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.goal-done-btn:active {
+  background: var(--color-primary-active);
+}
+
+/* 오운완 축하 오버레이 */
+.celebrate-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 24, 24, 0.85);
+  overflow: hidden;
+  z-index: 100;
+}
+
+/* hidden 속성이 위 display:flex보다 항상 이기도록 명시 (닫기 버튼 동작의 핵심) */
+.celebrate-overlay[hidden] {
+  display: none;
+}
+
+.celebrate-card {
+  position: relative;
+  z-index: 2;
+  max-width: 360px;
+  text-align: center;
+  background: var(--color-canvas-elevated);
+  border: 1px solid var(--color-hairline);
+  padding: var(--space-lg) var(--space-md);
+}
+
+.celebrate-card p {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-ink);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.celebrate-card button {
+  height: 48px;
+  padding: 14px 32px;
+  border: none;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.celebrate-card button:active {
+  background: var(--color-primary-active);
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -10px;
+  width: 8px;
+  height: 14px;
+  opacity: 0.9;
+  animation: confetti-fall 1.4s ease-in forwards;
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
